@@ -248,7 +248,7 @@ class QaCaptureServiceTest extends BaseQaCaptureTest
       QaCaptureCsp.customize(headers);
       assertThat(headers.getSources("script-src")).containsExactly("'self'", "https://js.jam.dev");
       assertThat(headers.getSources("frame-src")).containsExactly("'self'", "https://*.jam.dev");
-      assertThat(headers.getSources("connect-src")).containsExactly("'self'", "https://*.jam.dev");
+      assertThat(headers.getSources("connect-src")).containsExactly("'self'", "blob:", "https://*.jam.dev");
 
       ///////////////////////////////////////////////////////////////////
       // a broken database is logged and leaves the headers unchanged  //
