@@ -58,7 +58,7 @@ class QaCaptureApiContractTest extends BaseQaCaptureTest
          "./mvnw -Dtest=QaCaptureApiContractTest -Dqacapture.openapi.update=true test")).isEmpty();
 
       var model = version.generateExtensionOpenAPIModel("qqq", extension);
-      assertThat(model.getComponents().getSchemas().keySet()).allMatch(name -> name.startsWith("QaCapture"));
+      assertThat(model.getComponents().getSchemas().keySet()).allMatch(name -> name.startsWith("QaCapture") || name.equals("BasicErrorResponseV1"));
       assertThat(model.getPaths().keySet()).containsExactlyInAnyOrder("/qqq/v1/qbit/qa-capture/capability", "/qqq/v1/qbit/qa-capture/report");
       assertThat(extension.getSemanticVersion()).isEqualTo("1.0.0");
       assertThat(extension.getEffectivePathPrefix()).isEqualTo("/qbit/qa-capture");
