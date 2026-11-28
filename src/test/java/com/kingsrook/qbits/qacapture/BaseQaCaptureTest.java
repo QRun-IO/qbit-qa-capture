@@ -130,7 +130,7 @@ public class BaseQaCaptureTest
          .withField(new QFieldMetaData("name", QFieldType.STRING))
          .withField(new QFieldMetaData("ssn", QFieldType.STRING).withIsSensitive(true))
          .withField(new QFieldMetaData("diagnosisCode", QFieldType.STRING).withSupplementalMetaData(
-            new com.kingsrook.qqq.backend.core.actions.ai.AiFieldMetaData().withClassification(com.kingsrook.qqq.backend.core.actions.ai.DataClassification.PHI))));
+            new com.kingsrook.qqq.backend.core.actions.ai.AiFieldMetaData().withClassification(com.kingsrook.qqq.backend.core.model.metadata.security.DataClassification.PHI))));
       instance.addApp(new QAppMetaData().withName("admin").withLabel("Admin"));
       return (instance);
    }
