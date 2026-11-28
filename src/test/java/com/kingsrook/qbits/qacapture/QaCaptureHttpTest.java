@@ -24,8 +24,10 @@ import java.net.http.HttpResponse;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Base64;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import com.kingsrook.qbits.qacapture.spi.SvixSignatureVerifier;
 import com.kingsrook.qbits.qacapture.web.QaCaptureRequestIds;
 import com.kingsrook.qqq.backend.core.instances.AbstractQQQApplication;
@@ -192,15 +194,19 @@ class QaCaptureHttpTest extends BaseQaCaptureTest
       assertThat(request("GET", "/qqq/v1/metaData", null, null, null).headers().firstValue("X-Request-Id")).isPresent();
 
       ///////////////////////////////////////////////////////////////////////////
-      // outside /qqq/* and /qa/* there is no id: nothing leaked between       //
-      // requests on the server's threads                                       //
+      // QQQ core now gives every request an id (RequestIdJavalinHandlers), so  //
+      // outside /qqq/* and /qa/* the id is core's, and it is still per request: //
+      // nothing leaked between requests on the server's threads                //
       ///////////////////////////////////////////////////////////////////////////
+      Set<String> otherIds = new HashSet<>();
       for(int i = 0; i < 10; i++)
       {
          HttpResponse<String> other = request("GET", "/other/request-id", null, ADMIN, null);
-         assertThat(other.body()).isEqualTo("null");
-         assertThat(other.headers().firstValue("X-Request-Id")).isEmpty();
+         String otherId = other.headers().firstValue("X-Request-Id").orElseThrow();
+         assertThat(other.body()).isEqualTo(otherId);
+         otherIds.add(otherId);
       }
+      assertThat(otherIds).hasSize(10);
       assertThat(QaCaptureRequestIds.current()).isNull();
    }
 
