@@ -27,12 +27,12 @@ import com.kingsrook.qbits.qacapture.QaCaptureSchema;
 import com.kingsrook.qbits.qacapture.QaCaptureSchema.RuleSource;
 import com.kingsrook.qbits.qacapture.QaCaptureSchema.RuleType;
 import com.kingsrook.qqq.backend.core.actions.ai.AiFieldMetaData;
-import com.kingsrook.qqq.backend.core.actions.ai.DataClassification;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
 import com.kingsrook.qqq.backend.core.logging.QLogger;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
 import com.kingsrook.qqq.backend.core.model.metadata.fields.QFieldMetaData;
+import com.kingsrook.qqq.backend.core.model.metadata.security.DataClassification;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import static com.kingsrook.qqq.backend.core.logging.LogUtils.logPair;
 
