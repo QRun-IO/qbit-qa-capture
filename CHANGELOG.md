@@ -6,7 +6,9 @@ All notable changes to this project are documented in this file. The format foll
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+- Build 0.1.0-RC.4 locally with QQQ 4.3.0-RC.1 and `qbit-build-parent` 3.0.0-RC.1. Keep both Checkstyle checks and run Gitea verification with publishing disabled.
+- Scope the Gitleaks exception to the fixed Svix reference key in its signature test.
 
 ## [0.1.0] - Unreleased
 

@@ -43,7 +43,7 @@ This file provides guidance to coding agents (Codex and others) working in this 
 
 ## Dependencies
 
-- Java 21, parent `com.kingsrook:qbit-build-parent:2.0.0`; the default-active `qqq-snapshot` profile imports `qqq-bom-pom:4.1.0-RC.11`.
+- Java 21 and `com.kingsrook:qbit-build-parent:3.0.0-RC.1`. The parent imports the QQQ 4.3.0-RC.1 BOM.
 
 ## Release
 

@@ -1,5 +1,7 @@
 # QBit QA Capture
 
+**Local candidate** 0.1.0-RC.4 uses Java 21 and QQQ 4.3.0-RC.1 through `qbit-build-parent` 3.0.0-RC.1. Install the candidate locally to use the example dependency. The pinned Gitea workflow runs verification with publishing disabled.
+
 Optional, provider-pluggable QA bug capture for QQQ applications. Chosen users (an audience, or
 anyone with the QA mode permission who switches QA mode on) can record a bug with screen,
 console and network context; secrets and secure values are removed in the browser before
@@ -13,7 +15,7 @@ the QQQ Next UI (`QRun-IO/qqq-frontend-next`) implements the client side.
 
 ## Requirements
 
-- Java 21, QQQ 4.1 (built against `qqq-bom-pom` 4.1.0-RC.11).
+- Java 21, QQQ 4.3.0-RC.1.
 - `qqq-middleware-javalin` (the UI API extension, request ids, recorder page and webhooks).
 - An RDBMS backend for the four tables (PostgreSQL in production; the changelog runs as an
   ordinary application user).
@@ -24,7 +26,7 @@ the QQQ Next UI (`QRun-IO/qqq-frontend-next`) implements the client side.
 <dependency>
    <groupId>com.kingsrook.qbits</groupId>
    <artifactId>qbit-qa-capture</artifactId>
-   <version>0.1.0</version>
+   <version>0.1.0-RC.4</version>
 </dependency>
 ```
 
@@ -170,3 +172,12 @@ UI API fragment after a deliberate contract change:
 ## License
 
 Apache-2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
+
+## Build, install and use the QQQ 4.3 candidate
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.0-RC.1, qbit-build-parent 3.0.0-RC.1 and any required sibling QBits.
+Run `bash ./mvnw -B install` from the repository root to test and install the candidate locally.
+Add `com.kingsrook.qbits:qbit-qa-capture:0.1.0-RC.4` to a test application. The entry point is `com.kingsrook.qbits.qacapture.QaCaptureQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).
