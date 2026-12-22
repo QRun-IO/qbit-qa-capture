@@ -1,0 +1,16 @@
+title = "QA Capture secret scanning"
+
+[extend]
+useDefault = true
+
+# The Svix reference vector pairs a fixed test key with a known signature.
+# Match only this key in this one test. Scan other keys in the same file.
+[[rules]]
+id = "generic-api-key"
+
+[[rules.allowlists]]
+description = "Svix reference signature test vector"
+condition = "AND"
+paths = ['''^src/test/java/com/kingsrook/qbits/qacapture/SvixSignatureVerifierTest\.java$''']
+regexTarget = "secret"
+regexes = ['''^whsec_MfKQ9r8GKYqrTwjUPD8ILPZIo2LaLaSw$''']
